@@ -33,6 +33,7 @@ uvicorn app.main:app --reload
 - `POST /api/tasks` - create task
 - `PATCH /api/tasks/{task_id}` - update task fields
 - `DELETE /api/tasks/{task_id}` - delete task
+- `GET /api/tasks/summary` - get summary of tasks
 
 ## Project structure
 

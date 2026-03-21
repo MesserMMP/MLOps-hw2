@@ -84,3 +84,19 @@ Response 404:
 {
   "detail": "Task not found"
 }
+
+### GET /api/tasks/summary
+Get summary of tasks.
+
+Response 200:
+{
+  "status_counts": {
+    "done": 1,
+    "not_done": 2
+  },
+  "priority_counts": {
+    "low": 1,
+    "medium": 1,
+    "high": 1
+  }
+}

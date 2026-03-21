@@ -32,4 +32,10 @@ Add a small but visible feature to the existing task service that can be impleme
 - API.md and CHANGELOG.md include feature updates.
 
 ## Status
-- Completed
+- [x] Analyze existing API and DB model.
+- [x] Design response schema for summary endpoint.
+- [x] Implement backend aggregation logic.
+- [x] Add frontend rendering for summary cards.
+- [x] Add/adjust tests for summary endpoint and core flows.
+- [x] Run lint and test commands.
+- [x] Update docs and changelog.

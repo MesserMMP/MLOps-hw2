@@ -26,8 +26,8 @@ class TaskUpdate(BaseModel):
 from typing import Dict
 
 class TaskSummary(BaseModel):
-    status_counts: Dict[str, int]
-    priority_counts: Dict[str, int]
+    status_counts: dict[str, int]
+    priority_counts: dict[str, int]
 
 class TaskRead(TaskBase):
     id: int
