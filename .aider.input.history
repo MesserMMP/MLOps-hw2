@@ -1,0 +1,243 @@
+
+# 2026-03-21 17:41:18.234274
++2. Добавь Pydantic schema TaskSummary в app/schemas.py
+
+# 2026-03-21 17:41:18.251884
++3. Добавь route GET /api/tasks/summary в app/main.py
+
+# 2026-03-21 17:41:18.263415
++4. Реализуй fetch и UI блок summary-cards в static/app.js
+
+# 2026-03-21 17:41:18.271459
++5. Добавь HTML для summary блока в templates/index.html
+
+# 2026-03-21 17:41:18.279907
++6. Добавь/обнови тесты в tests/test_api.py для новых функций
+
+# 2026-03-21 17:41:18.291878
++7. Запусти валидацию:
+
+# 2026-03-21 17:41:18.295899
++   - python -m ruff check . --fix
+
+# 2026-03-21 17:41:18.299783
++   - python -m pytest
+
+# 2026-03-21 17:41:18.303564
++8. Обнови Documentation:
+
+# 2026-03-21 17:41:18.310174
++   - API.md: новый endpoint + response schema + пример
+
+# 2026-03-21 17:41:18.315907
++   - CHANGELOG.md: Added для новой фичи
+
+# 2026-03-21 17:41:18.325732
++   - FEATURE_PLAN_HW2.md: добавь Execution log с чекбоксами (выполнено/не выполнено)
+
+# 2026-03-21 17:41:18.334522
++9. Сделай коммит: git commit -m "feat: add task summary endpoint with UI"
+
+# 2026-03-21 17:42:34.860274
++**ТРЕБОВАНИЯ К КОДУ:**
+
+# 2026-03-21 17:43:28.328532
++D
+
+# 2026-03-21 17:43:51.182207
++- Python 3.12
+
+# 2026-03-21 17:44:31.919861
++D
+
+# 2026-03-21 17:44:59.697197
++README.md
+
+# 2026-03-21 17:45:06.546710
++- Минимальные, читаемые изменения
+
+# 2026-03-21 17:46:22.792256
++- Пустая БД должна вернуть нули, не ошибку
+
+# 2026-03-21 17:47:39.049269
++- Все тесты должны пройти
+
+# 2026-03-21 17:48:55.249962
++Начинай!
+
+# 2026-03-21 17:50:25.577801
++yes
+
+# 2026-03-21 18:09:31.880230
++Implement feature Task summary endpoint and UI widget. Add GET /api/tasks/summary returning total, done, undone, by_priority(low/medium/high), with zeros for empty DB. Update FEATURE_PLAN_HW2.md with Execution log before code changes. Update backend files app/schemas.py app/crud.py app/main.py, frontend files templates/index.html static/app.js, tests in tests/test_api.py, and docs API.md CHANGELOG.md README.md. Run python -m ruff check . and python -m pytest and fix issues if needed. Commit changes with message: Add task summary endpoint and UI widget.
+
+# 2026-03-21 18:09:31.880381
++Implement feature Task summary endpoint and UI widget. Add GET /api/tasks/summary returning total, done, undone, by_priority(low/medium/high), with zeros for empty DB. Update FEATURE_PLAN_HW2.md with Execution log before code changes. Update backend files app/schemas.py app/crud.py app/main.py, frontend files templates/index.html static/app.js, tests in tests/test_api.py, and docs API.md CHANGELOG.md README.md. Run python -m ruff check . and python -m pytest and fix issues if needed. Commit changes with message: Add task summary endpoint and UI widget.
+
+# 2026-03-21 18:17:36.417337
++Append one line under Execution log section: - [ ] model edit-format smoke test
+
+# 2026-03-21 18:17:36.419041
++Append one line under Execution log section: - [ ] model edit-format smoke test
+
+# 2026-03-21 18:19:03.296526
++Add a new section at the end named Execution log with one line: - [ ] model edit-format smoke test
+
+# 2026-03-21 18:19:03.296694
++Add a new section at the end named Execution log with one line: - [ ] model edit-format smoke test
+
+# 2026-03-21 18:20:57.192128
++You are a coding agent working in this FastAPI repository.
+
+# 2026-03-21 18:21:55.644899
++Complete the full task and end with a git commit.
+
+# 2026-03-21 18:40:09.098090
++Feature goal:
+
+# 2026-03-21 18:43:04.929433
++Fix the current implementation to pass quality gates and complete HW2 docs. Tasks: 1) Fix ruff errors in app/crud.py app/schemas.py app/main.py. 2) Add tests for GET /api/tasks/summary in tests/test_api.py (empty DB and non-empty DB cases). 3) Update API.md with /api/tasks/summary contract and example. 4) Update README.md to mention summary endpoint/UI. 5) Update CHANGELOG.md and FEATURE_PLAN_HW2.md execution log with completed checkboxes. 6) Run python -m ruff check . and python -m pytest, fix issues if needed. 7) Commit with message: Fix lint, tests, and docs for task summary feature
+
+# 2026-03-21 18:48:34.363171
++/exit
+
+# 2026-03-21 19:02:49.689593
++Fix current regressions introduced by previous AI commits. Required: 1) Make /api/tasks/summary implementation and tests deterministic. Current pytest fails because test DB state leaks between tests; fix this cleanly (fixture or cleanup) without breaking existing CRUD tests. 2) Fix all ruff errors in app/crud.py app/main.py app/schemas.py. 3) Keep API response format for summary as currently used by tests (status_counts and priority_counts) unless you also update tests and API docs consistently. 4) Run /Users/mike/MLOps-hw2/.venv/bin/python -m ruff check . and /Users/mike/MLOps-hw2/.venv/bin/python -m pytest -q. 5) Update API.md and CHANGELOG.md only if contract/behavior changed. 6) Commit all fixes with message: Fix summary bugs and stabilize tests
+
+# 2026-03-21 19:08:38.533803
++Fix project bugs and make checks pass. Do only required edits in app/crud.py app/main.py app/schemas.py tests/test_api.py. Requirements: 1) remove ruff issues (imports ordering/unused). 2) Make tests deterministic by isolating DB state between tests (clean setup fixture). 3) Keep /api/tasks/summary response format as status_counts + priority_counts. 4) Run /Users/mike/MLOps-hw2/.venv/bin/python -m ruff check . and /Users/mike/MLOps-hw2/.venv/bin/python -m pytest -q and ensure both pass. 5) Commit with message: Fix summary bugs and stabilize tests
+
+# 2026-03-21 19:13:40.653665
++/exit
+
+# 2026-03-21 19:17:38.306017
++Fix current lint issues only in app/crud.py app/main.py tests/test_api.py. Requirements: 1) pass /Users/mike/MLOps-hw2/.venv/bin/python -m ruff check . 2) keep tests passing with /Users/mike/MLOps-hw2/.venv/bin/python -m pytest -q 3) do minimal edits 4) commit with message: Fix lint issues after summary feature
+
+# 2026-03-21 19:22:05.038261
++/exit
+
+# 2026-03-21 19:23:24.503668
++Apply these exact fixes: 1) In app/crud.py remove duplicate 'from collections import Counter' import that appears near get_tasks_summary; keep only one Counter import at top and sorted imports. 2) In app/main.py change 'from app.database import Base, SessionLocal, engine, init_db' to only used imports. 3) In tests/test_api.py remove unused SessionLocal import and sort import block. After edits run /Users/mike/MLOps-hw2/.venv/bin/python -m ruff check . and /Users/mike/MLOps-hw2/.venv/bin/python -m pytest -q and ensure both pass. Commit with message: Fix remaining lint import issues
+
+# 2026-03-21 19:25:52.003566
++/exit
+
+# 2026-03-21 19:26:33.422927
++Run /Users/mike/MLOps-hw2/.venv/bin/python -m ruff check . --fix, then run /Users/mike/MLOps-hw2/.venv/bin/python -m ruff check . and /Users/mike/MLOps-hw2/.venv/bin/python -m pytest -q. If both pass, commit with message: Apply ruff import formatting fixes
+
+# 2026-03-21 19:29:00.507464
++/exit
+
+# 2026-03-21 19:31:16.613653
++Edit only import blocks.
+
+# 2026-03-21 19:32:03.885386
++In app/crud.py set imports exactly to:
+
+# 2026-03-21 19:32:43.619709
++from collections import Counter
+
+# 2026-03-21 19:35:04.476223
++from typing import Any
+
+# 2026-03-21 19:36:14.575833
++from sqlalchemy import select
+
+# 2026-03-21 19:37:07.507306
++from sqlalchemy.orm import Session
+
+# 2026-03-21 19:39:06.280662
++from app import models, schemas
+
+# 2026-03-21 19:40:35.975863
++In tests/test_api.py set imports exactly to:
+
+# 2026-03-21 19:41:14.875616
++import pytest
+
+# 2026-03-21 19:41:52.798340
++from fastapi.testclient import TestClient
+
+# 2026-03-21 19:44:52.452517
++from app.database import Base, engine
+
+# 2026-03-21 19:45:52.103016
++from app.main import app
+
+# 2026-03-21 19:47:04.399570
++After edits run /Users/mike/MLOps-hw2/.venv/bin/python -m ruff check . and /Users/mike/MLOps-hw2/.venv/bin/python -m pytest -q. Commit with message: Fix import ordering for lint compliance
+
+# 2026-03-21 19:49:00.998184
++/exit
+
+# 2026-03-21 19:56:24.542604
++Ты работаешь в существующем FastAPI проекте. Исправь только конкретные баги ниже. Не добавляй новые фичи, не меняй API-контракты и не трогай файлы вне списка.
+
+# 2026-03-21 20:04:03.159312
++Fix only the issues listed below. Do not add new features and do not modify files outside this list: app/crud.py, app/main.py, tests/test_api.py, static/app.js.
+
+# 2026-03-21 20:04:48.066507
++Issues to fix:
+
+# 2026-03-21 20:05:28.204729
++1) Lint errors in imports:
+
+# 2026-03-21 20:12:13.490038
++- app/crud.py: organize imports and remove unsorted block issue.
+
+# 2026-03-21 20:14:25.846994
++- app/main.py: organize imports and remove unused imports (Any, select, models).
+
+# 2026-03-21 20:15:47.276190
++Run this command exactly and apply its fixes:
+
+# 2026-03-21 20:16:24.924932
++/Users/mike/MLOps-hw2/.venv/bin/python -m ruff check . --fix
+
+# 2026-03-21 20:16:24.947562
++Then run:
+
+# 2026-03-21 20:17:02.477986
++/Users/mike/MLOps-hw2/.venv/bin/python -m ruff check .
+
+# 2026-03-21 20:17:02.511984
++Do not change anything manually besides what ruff --fix applies.
+
+# 2026-03-21 20:17:42.804153
++If lint passes, provide a short summary and exit.
+
+# 2026-03-21 20:18:23.912424
++/exit
+
+# 2026-03-21 20:18:38.470901
++/run /Users/mike/MLOps-hw2/.venv/bin/python -m ruff check . --fix
+
+# 2026-03-21 20:18:38.854640
++/run /Users/mike/MLOps-hw2/.venv/bin/python -m ruff check .
+
+# 2026-03-21 20:18:38.905360
++/exit
+
+# 2026-03-21 20:24:34.197173
++Fix only static/app.js.
+
+# 2026-03-21 20:25:08.541102
++Bug details:
+
+# 2026-03-21 20:25:41.048257
++- Summary is always zero and/or stale because summary logic is inside renderEmpty() and references undefined variable `tasks`.
+
+# 2026-03-21 20:27:32.733579
++- Summary must be recalculated from the tasks loaded in loadTasks().
+
+# 2026-03-21 20:28:34.118157
++Required changes:
+
+# 2026-03-21 20:29:17.723117
++1) Create function renderSummary(tasks) that updates:
+
+# 2026-03-21 20:31:01.974701
++   - done-count
+
+# 2026-03-21 21:25:37.793725
++No
