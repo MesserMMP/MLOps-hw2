@@ -162,6 +162,32 @@ select {
   animation: pop 0.28s ease-out;
 }
 
+.summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.summary-item {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 14px;
+  box-shadow: var(--shadow);
+  width: calc(33.33% - 8px);
+  text-align: center;
+}
+
+.summary-title {
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.summary-value {
+  font-size: 1.2rem;
+  color: var(--accent);
+}
+
 .task-meta {
   display: flex;
   justify-content: space-between;

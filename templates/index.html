@@ -64,6 +64,28 @@
         </div>
         <ul id="task-list" class="task-list"></ul>
       </section>
+
+      <section class="summary card">
+        <h2>Summary</h2>
+        <div id="summary-container" class="summary">
+          <div class="summary-item">
+            <p class="summary-title">Done Tasks</p>
+            <p class="summary-value" id="done-count">0</p>
+          </div>
+          <div class="summary-item">
+            <p class="summary-title">Open Tasks</p>
+            <p class="summary-value" id="open-count">0</p>
+          </div>
+          <div class="summary-item">
+            <p class="summary-title">Priorities</p>
+            <ul>
+              <li>Low: <span id="low-priority-count">0</span></li>
+              <li>Medium: <span id="medium-priority-count">0</span></li>
+              <li>High: <span id="high-priority-count">0</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
     </main>
 
     <template id="task-item-template">

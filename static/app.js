@@ -17,6 +17,51 @@ function formatDate(iso) {
 
 function renderEmpty() {
   taskListEl.innerHTML = '<li class="empty">No tasks yet. Add your first one.</li>';
+
+  const summaryContainer = document.getElementById("summary-container");
+  if (tasks.length === 0) {
+    summaryContainer.style.display = "none";
+  } else {
+    summaryContainer.style.display = "flex";
+
+    const doneCountEl = document.getElementById("done-count");
+    const openCountEl = document.getElementById("open-count");
+    const lowPriorityCountEl = document.getElementById("low-priority-count");
+    const mediumPriorityCountEl = document.getElementById("medium-priority-count");
+    const highPriorityCountEl = document.getElementById("high-priority-count");
+
+    let doneCount = 0;
+    let openCount = 0;
+    let lowPriorityCount = 0;
+    let mediumPriorityCount = 0;
+    let highPriorityCount = 0;
+
+    tasks.forEach((task) => {
+      if (task.done) {
+        doneCount++;
+      } else {
+        openCount++;
+      }
+
+      switch (task.priority) {
+        case "low":
+          lowPriorityCount++;
+          break;
+        case "medium":
+          mediumPriorityCount++;
+          break;
+        case "high":
+          highPriorityCount++;
+          break;
+      }
+    });
+
+    doneCountEl.textContent = doneCount;
+    openCountEl.textContent = openCount;
+    lowPriorityCountEl.textContent = lowPriorityCount;
+    mediumPriorityCountEl.textContent = mediumPriorityCount;
+    highPriorityCountEl.textContent = highPriorityCount;
+  }
 }
 
 function renderTask(task) {
