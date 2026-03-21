@@ -23,7 +23,6 @@ class TaskUpdate(BaseModel):
     done: bool | None = None
 
 
-from typing import Dict
 
 class TaskSummary(BaseModel):
     status_counts: dict[str, int]

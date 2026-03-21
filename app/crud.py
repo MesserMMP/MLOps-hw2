@@ -1,3 +1,4 @@
+from collections import Counter
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -39,9 +40,12 @@ def get_tasks_summary(db: Session) -> dict:
     tasks = list_tasks(db)
     status_counts = Counter(task.done for task in tasks)
     priority_counts = Counter(task.priority for task in tasks)
+    # Ensure all priority keys are present
+    all_priorities = ["low", "medium", "high"]
+    priority_counts_dict = {p: priority_counts.get(p, 0) for p in all_priorities}
     return {
         "status_counts": {"done": status_counts[True], "not_done": status_counts[False]},
-        "priority_counts": {priority: count for priority, count in priority_counts.items()}
+        "priority_counts": priority_counts_dict
     }
 
 def delete_task(db: Session, task: models.Task) -> None:
