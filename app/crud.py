@@ -3,6 +3,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app import models, schemas
+from typing import Any
 
 
 def create_task(db: Session, payload: schemas.TaskCreate) -> models.Task:
@@ -34,7 +35,7 @@ def update_task(db: Session, task: models.Task, payload: schemas.TaskUpdate) -> 
     return task
 
 
-def get_tasks_summary(db: Session) -> dict:
+def get_tasks_summary(db: Session) -> dict[str, Any]:
     tasks = list_tasks(db)
     status_counts = Counter(task.done for task in tasks)
     priority_counts = Counter(task.priority for task in tasks)
