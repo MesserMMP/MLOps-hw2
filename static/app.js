@@ -17,7 +17,10 @@ function formatDate(iso) {
 
 function renderEmpty() {
   taskListEl.innerHTML = '<li class="empty">No tasks yet. Add your first one.</li>';
+  updateSummary([]);
+}
 
+function updateSummary(tasks) {
   const summaryContainer = document.getElementById("summary-container");
   if (tasks.length === 0) {
     summaryContainer.style.display = "none";
@@ -111,6 +114,8 @@ async function loadTasks() {
   tasks.forEach((task) => {
     taskListEl.appendChild(renderTask(task));
   });
+
+  updateSummary(tasks);
 }
 
 form.addEventListener("submit", async (event) => {
