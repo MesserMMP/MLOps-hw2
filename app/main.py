@@ -10,7 +10,7 @@ from sqlalchemy.orm import Session
 from typing import Any
 from sqlalchemy import select
 
-from app import crud, schemas
+from app import crud, models, schemas
 from app.database import SessionLocal, init_db
 
 init_db()
