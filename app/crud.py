@@ -1,3 +1,4 @@
+from collections import Counter
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -32,8 +33,6 @@ def update_task(db: Session, task: models.Task, payload: schemas.TaskUpdate) -> 
     db.refresh(task)
     return task
 
-
-from collections import Counter
 
 def get_tasks_summary(db: Session) -> dict:
     tasks = list_tasks(db)

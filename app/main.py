@@ -9,7 +9,7 @@ from fastapi.templating import Jinja2Templates
 from sqlalchemy.orm import Session
 
 from app import crud, schemas
-from app.database import Base, SessionLocal, engine, init_db
+from app.database import SessionLocal, init_db
 
 init_db()
 

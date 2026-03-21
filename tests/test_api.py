@@ -2,7 +2,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.main import app
-from app.database import Base, engine, SessionLocal
+from app.database import Base, engine
 
 @pytest.fixture(autouse=True)
 def reset_db():
