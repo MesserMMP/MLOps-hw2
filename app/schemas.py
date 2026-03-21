@@ -23,6 +23,12 @@ class TaskUpdate(BaseModel):
     done: bool | None = None
 
 
+from typing import Dict
+
+class TaskSummary(BaseModel):
+    status_counts: Dict[str, int]
+    priority_counts: Dict[str, int]
+
 class TaskRead(TaskBase):
     id: int
     done: bool

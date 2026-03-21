@@ -74,6 +74,10 @@ def patch_task(task_id: int, payload: schemas.TaskUpdate, db: DbDep):
     return crud.update_task(db, task, payload)
 
 
+@app.get("/api/tasks/summary", response_model=schemas.TaskSummary)
+def get_tasks_summary_endpoint(db: DbDep):
+    return crud.get_tasks_summary(db)
+
 @app.delete("/api/tasks/{task_id}", status_code=204)
 def remove_task(task_id: int, db: DbDep):
     task = crud.get_task(db, task_id)

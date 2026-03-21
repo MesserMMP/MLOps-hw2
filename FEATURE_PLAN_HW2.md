@@ -30,3 +30,6 @@ Add a small but visible feature to the existing task service that can be impleme
 - UI displays summary values.
 - Lint and tests pass.
 - API.md and CHANGELOG.md include feature updates.
+
+## Status
+- Completed

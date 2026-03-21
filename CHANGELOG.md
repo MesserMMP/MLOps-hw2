@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-03-21
+
+### Added
+- Summary endpoint for tasks.
+
 ## 2026-03-20
 
 ### Added

@@ -33,6 +33,17 @@ def update_task(db: Session, task: models.Task, payload: schemas.TaskUpdate) -> 
     return task
 
 
+from collections import Counter
+
+def get_tasks_summary(db: Session) -> dict:
+    tasks = list_tasks(db)
+    status_counts = Counter(task.done for task in tasks)
+    priority_counts = Counter(task.priority for task in tasks)
+    return {
+        "status_counts": {"done": status_counts[True], "not_done": status_counts[False]},
+        "priority_counts": {priority: count for priority, count in priority_counts.items()}
+    }
+
 def delete_task(db: Session, task: models.Task) -> None:
     db.delete(task)
     db.commit()
