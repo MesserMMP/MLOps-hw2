@@ -20,7 +20,7 @@ function renderEmpty() {
   updateSummary([]);
 }
 
-function updateSummary(tasks) {
+function renderSummary(tasks) {
   const summaryContainer = document.getElementById("summary-container");
   if (tasks.length === 0) {
     summaryContainer.style.display = "none";
@@ -65,6 +65,10 @@ function updateSummary(tasks) {
     mediumPriorityCountEl.textContent = mediumPriorityCount;
     highPriorityCountEl.textContent = highPriorityCount;
   }
+}
+
+function updateSummary(tasks) {
+  renderSummary(tasks);
 }
 
 function renderTask(task) {
