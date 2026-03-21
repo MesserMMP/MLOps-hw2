@@ -1,14 +1,13 @@
 from pathlib import Path
-from typing import Annotated, Generator
+from typing import Annotated, Generator, Any
 
 from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
-from sqlalchemy.orm import Session
-from typing import Any
 from sqlalchemy import select
+from sqlalchemy.orm import Session
 
 from app import crud, models, schemas
 from app.database import SessionLocal, init_db
